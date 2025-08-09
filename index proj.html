@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Disease Prediction App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(120deg, #84fab0, #8fd3f4);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: bgAnim 10s infinite alternate;
+    }
+
+    @keyframes bgAnim {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 400px;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 12px 25px;
+      background: #28a745;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #007bff;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .result.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Disease Prediction</h2>
+
+    <label>Select Symptom 1:</label>
+    <select id="symptom1">
+      <option value="">--Select--</option>
+      <option value="fever">Fever</option>
+      <option value="cough">Cough</option>
+      <option value="headache">Headache</option>
+      <option value="fatigue">Fatigue</option>
+      <option value="rash">Rash</option>
+    </select>
+
+    <label>Select Symptom 2:</label>
+    <select id="symptom2">
+      <option value="">--Select--</option>
+      <option value="fever">Fever</option>
+      <option value="cough">Cough</option>
+      <option value="headache">Headache</option>
+      <option value="fatigue">Fatigue</option>
+      <option value="rash">Rash</option>
+    </select>
+
+    <button onclick="predictDisease()">Predict Disease</button>
+
+    <div class="result" id="resultBox"></div>
+  </div>
+
+  <script>
+    function predictDisease() {
+      const s1 = document.getElementById("symptom1").value;
+      const s2 = document.getElementById("symptom2").value;
+      const resultBox = document.getElementById("resultBox");
+
+      let prediction = "Insufficient data to predict.";
+
+      // Dummy logic
+      if ((s1 === "fever" && s2 === "cough") || (s1 === "cough" && s2 === "fever")) {
+        prediction = "You may have the Flu.";
+      } else if ((s1 === "headache" && s2 === "fatigue") || (s1 === "fatigue" && s2 === "headache")) {
+        prediction = "Possibility of Migraine.";
+      } else if ((s1 === "rash" && s2 === "fever") || (s1 === "fever" && s2 === "rash")) {
+        prediction = "Possibility of Measles.";
+      }
+
+      resultBox.textContent = prediction;
+      resultBox.classList.add("show");
+    }
+  </script>
+
+</body>
+</html>
